@@ -1,5 +1,4 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
 import { Grid, Paper, Skeleton, Stack, TextField, Typography } from "@mui/material";
 
 export function meta({ }: Route.MetaArgs) {
