@@ -11,6 +11,10 @@ import type { Route } from "./+types/root";
 import { Container, Stack } from "@mui/material";
 import Navbar from "./shell/navbar";
 import Footer from "./shell/footer";
+import { ApolloProvider } from "@apollo/client/react";
+import { ApolloClient } from "@apollo/client";
+import { HttpLink } from "@apollo/client";
+import { InMemoryCache } from "@apollo/client";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -31,12 +35,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+
+  const client = new ApolloClient({
+    link: new HttpLink({ uri: "http://localhost:8080/query" }),
+    cache: new InMemoryCache()
+  })
+
   return (
-    <Stack sx={{ width: "100%", minHeight: "100dvh" }}>
-      <Navbar />
-      <Outlet />
-      <Footer />
-    </Stack>
+    <ApolloProvider client={client}>
+      <Stack sx={{ width: "100%", minHeight: "100dvh" }}>
+        <Navbar />
+        <Outlet />
+        <Footer />
+      </Stack>
+    </ApolloProvider>
   );
 }
 

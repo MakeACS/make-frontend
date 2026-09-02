@@ -1,5 +1,8 @@
+import { gql } from "@apollo/client";
 import type { Route } from "./+types/home";
 import { Grid, Paper, Skeleton, Stack, TextField, Typography } from "@mui/material";
+import { useQuery } from "@apollo/client/react";
+import { GetMakerspaceDocument } from "~/types/__generated__/graphql";
 
 export function meta({ }: Route.MetaArgs) {
   return [
@@ -8,7 +11,18 @@ export function meta({ }: Route.MetaArgs) {
   ];
 }
 
+const GET_MAKERSPACE = gql(`
+  query getMakerspace($id: ID!) {
+    makerspace(id: $id) {
+      name
+    }
+  }
+  `);
+
 export default function Home() {
+
+  const makerspace = useQuery(GetMakerspaceDocument, { variables: { id: 1 } })
+
   return (
     <Stack>
       <Paper square sx={{ bgcolor: "primary.light", padding: "3em", height: "max" }}>
@@ -25,6 +39,12 @@ export default function Home() {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}><Skeleton width={"100%"} height={"300px"} /></Grid>
           <Grid size={{ xs: 12, sm: 6, md: 3 }}><Skeleton width={"100%"} height={"300px"} /></Grid>
           <Grid size={{ xs: 12, sm: 6, md: 3 }}><Skeleton width={"100%"} height={"300px"} /></Grid>
+          {
+            makerspace.loading == false
+              ? makerspace.data?.makerspace?.name
+              : "loading"
+          }
+
         </Grid>
       </Stack>
       <Stack>
