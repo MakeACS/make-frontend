@@ -23,8 +23,8 @@ export default function MakerspaceCard(props: MakerspaceCardProps) {
         component={"img"}
         src="https://emoji.slack-edge.com/T018A0NHZNY/thinkingreally/e8a315720e47b53c.gif"
         sx={{
-          height: "200px",
-          width: "400px"
+          height: "12em",
+          width: "24em"
         }}
       />
       <CardContent>

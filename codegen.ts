@@ -2,7 +2,7 @@ import type { CodegenConfig } from "@graphql-codegen/cli";
 
 const config: CodegenConfig = {
   overwrite: true,
-  schema: "http://localhost:8080/query",
+  schema: "http://localhost:8080/query", // TODO: don't hardcode
   // This assumes that all your source files are in a top-level `src/` directory - you might need to adjust this to your file structure
   documents: ["app/**/*.{ts,tsx}"],
   // Don't exit with non-zero status when there are no documents
