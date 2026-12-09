@@ -82,6 +82,13 @@ export type AnonymousGroup = {
   subgroups: Array<Group>;
 };
 
+export type AuthProvider = {
+  __typename: 'AuthProvider';
+  ImageURL: Scalars['String']['output'];
+  Name: Scalars['String']['output'];
+  PluginId: Scalars['String']['output'];
+};
+
 export type CustomLink = {
   __typename: 'CustomLink';
   long_url: Scalars['String']['output'];
@@ -284,6 +291,7 @@ export type Organization = {
 export type Query = {
   __typename: 'Query';
   accessDevice?: Maybe<AccessDevice>;
+  authProviders: Array<AuthProvider>;
   canGroupManageGroup: Scalars['Boolean']['output'];
   canUserManageGroup: Scalars['Boolean']['output'];
   currentUser?: Maybe<User>;
@@ -292,6 +300,7 @@ export type Query = {
   isUserInGroup: Scalars['Boolean']['output'];
   isUserInGroupDirectly: Scalars['Boolean']['output'];
   makerspace?: Maybe<Makerspace>;
+  makerspaces: Array<Makerspace>;
   user: User;
   zone: Zone;
   zonesByMakerspaceId: Array<Zone>;
@@ -445,12 +454,12 @@ export type Zone = {
   name: Scalars['String']['output'];
 };
 
-export type GetMakerspaceQueryVariables = Exact<{
-  id: string | number;
-}>;
+export type MakerspaceCardFieldsFragment = { __typename: 'Makerspace', id: string, name: string, hidden: boolean, subtitle: string };
+
+export type GetMakerspacesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetMakerspaceQuery = { makerspace: { __typename: 'Makerspace', name: string } | null };
+export type GetMakerspacesQuery = { makerspaces: Array<{ __typename: 'Makerspace', id: string, name: string, hidden: boolean, subtitle: string }> };
 
-
-export const GetMakerspaceDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"getMakerspace"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"makerspace"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}}]}}]}}]} as unknown as DocumentNode<GetMakerspaceQuery, GetMakerspaceQueryVariables>;
+export const MakerspaceCardFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"MakerspaceCardFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Makerspace"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"hidden"}},{"kind":"Field","name":{"kind":"Name","value":"subtitle"}}]}}]} as unknown as DocumentNode<MakerspaceCardFieldsFragment, unknown>;
+export const GetMakerspacesDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"getMakerspaces"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"makerspaces"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"MakerspaceCardFields"}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"MakerspaceCardFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Makerspace"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"hidden"}},{"kind":"Field","name":{"kind":"Name","value":"subtitle"}}]}}]} as unknown as DocumentNode<GetMakerspacesQuery, GetMakerspacesQueryVariables>;

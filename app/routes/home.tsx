@@ -2,7 +2,8 @@ import { gql } from "@apollo/client";
 import type { Route } from "./+types/home";
 import { Grid, Paper, Skeleton, Stack, TextField, Typography } from "@mui/material";
 import { useQuery } from "@apollo/client/react";
-import { GetMakerspaceDocument } from "~/types/__generated__/graphql";
+import { GetMakerspacesDocument } from "~/types/__generated__/graphql";
+import MakerspaceCard from "~/components/makerspaces/MakerspaceCard";
 
 export function meta({ }: Route.MetaArgs) {
   return [
@@ -11,17 +12,17 @@ export function meta({ }: Route.MetaArgs) {
   ];
 }
 
-const GET_MAKERSPACE = gql(`
-  query getMakerspace($id: ID!) {
-    makerspace(id: $id) {
-      name
+const GET_MAKERSPACES = gql(`
+  query getMakerspaces {
+    makerspaces {
+      ...MakerspaceCardFields
     }
   }
-  `);
+`);
 
 export default function Home() {
 
-  const makerspace = useQuery(GetMakerspaceDocument, { variables: { id: 1 } })
+  const makerspaces = useQuery(GetMakerspacesDocument)
 
   return (
     <Stack>
@@ -36,13 +37,18 @@ export default function Home() {
       <Stack>
         <Typography variant="h4">Makerspaces</Typography>
         <Grid container spacing={2} sx={{ justifyContent: "center", alignItems: "center" }}>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}><Skeleton width={"100%"} height={"300px"} /></Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}><Skeleton width={"100%"} height={"300px"} /></Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}><Skeleton width={"100%"} height={"300px"} /></Grid>
           {
-            makerspace.loading == false
-              ? makerspace.data?.makerspace?.name
-              : "loading"
+            makerspaces.loading
+              ? (
+                <>
+                  <Grid size={{ xs: 12, sm: 6, md: 3 }}><Skeleton width={"100%"} height={"300px"} /></Grid>
+                  <Grid size={{ xs: 12, sm: 6, md: 3 }}><Skeleton width={"100%"} height={"300px"} /></Grid>
+                  <Grid size={{ xs: 12, sm: 6, md: 3 }}><Skeleton width={"100%"} height={"300px"} /></Grid>
+                </>
+              )
+              : (
+                makerspaces.data?.makerspaces?.map((makerspace) => <MakerspaceCard makerspace={makerspace} />)
+              )
           }
 
         </Grid>
