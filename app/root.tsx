@@ -8,20 +8,13 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import "./app.css";
-
-export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
-];
+import { Container, Stack } from "@mui/material";
+import Navbar from "./shell/navbar";
+import Footer from "./shell/footer";
+import { ApolloProvider } from "@apollo/client/react";
+import { ApolloClient } from "@apollo/client";
+import { HttpLink } from "@apollo/client";
+import { InMemoryCache } from "@apollo/client";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -32,7 +25,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
+      <body style={{ margin: 0 }}>
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -42,7 +35,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+
+  const client = new ApolloClient({
+    link: new HttpLink({ uri: "http://localhost:8080/query" }),
+    cache: new InMemoryCache()
+  })
+
+  return (
+    <ApolloProvider client={client}>
+      <Stack sx={{ width: "100%", minHeight: "100dvh" }}>
+        <Navbar />
+        <Outlet />
+        <Footer />
+      </Stack>
+    </ApolloProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
