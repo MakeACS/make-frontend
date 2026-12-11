@@ -7,5 +7,8 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
-  base: "/app/"
+  base: "/app/",
+  server: {
+    allowedHosts: ["frontend"]
+  }
 });
