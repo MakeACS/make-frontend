@@ -15,6 +15,7 @@ import { ApolloProvider } from "@apollo/client/react";
 import { ApolloClient } from "@apollo/client";
 import { HttpLink } from "@apollo/client";
 import { InMemoryCache } from "@apollo/client";
+import { CurrentUserProvider } from "./components/auth/CurrentUserProvider";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -34,20 +35,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function App() {
+const client = new ApolloClient({
+  link: new HttpLink({ uri: "/query" }),
+  cache: new InMemoryCache()
+})
 
-  const client = new ApolloClient({
-    link: new HttpLink({ uri: "http://localhost:8080/query" }),
-    cache: new InMemoryCache()
-  })
+export default function App() {
 
   return (
     <ApolloProvider client={client}>
-      <Stack sx={{ width: "100%", minHeight: "100dvh" }}>
-        <Navbar />
-        <Outlet />
-        <Footer />
-      </Stack>
+      <CurrentUserProvider>
+        <Stack sx={{ width: "100%", minHeight: "100dvh" }}>
+          <Navbar />
+          <Outlet />
+          <Footer />
+        </Stack>
+      </CurrentUserProvider>
     </ApolloProvider>
   );
 }
