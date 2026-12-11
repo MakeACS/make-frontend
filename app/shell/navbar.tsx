@@ -1,6 +1,7 @@
-import { AppBar, Button, Skeleton, Stack, Toolbar, Typography } from "@mui/material";
+import { AppBar, Button, ButtonBase, Skeleton, Stack, Toolbar, Typography } from "@mui/material";
 import { useNavigate } from "react-router";
 import { useCurrentUser } from "~/components/auth/CurrentUserProvider";
+import UserAvatar from "~/components/user/UserAvatar";
 
 
 export default function Navbar() {
@@ -21,10 +22,13 @@ export default function Navbar() {
         <Skeleton><Typography variant="subtitle2">Dynamic Link 1</Typography></Skeleton>
         <Skeleton><Typography variant="subtitle2">Dynamic Link 1</Typography></Skeleton>
         {
-          currentUser.isAuthenticated
-            ? <Typography>
-              {currentUser.user?.email}
-            </Typography>
+          currentUser.user != null
+            ? <ButtonBase>
+              <Stack direction={"row"} spacing={1} sx={{ alignItems: "center" }}>
+                <UserAvatar email={currentUser.user.email} />
+                <Typography>{currentUser.user.email.split("@")[0]}</Typography>
+              </Stack>
+            </ButtonBase>
             : <Button
               variant="contained"
               color="secondary"
